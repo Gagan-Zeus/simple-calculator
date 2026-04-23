@@ -1,0 +1,29 @@
+{
+  "name": "react-vite-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A simple responsive calculator built with React and Vite",
+  "author": "Gagan",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 5173"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "vite": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "react",
+    "vite",
+    "calculator",
+    "web",
+    "responsive"
+  ]
+}

@@ -1,0 +1,291 @@
+:root{
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --primary: #0ea5a4; /* teal */
+  --primary-600: #089191;
+  --accent: #7c3aed; /* purple */
+  --danger: #ef4444;
+  --glass: rgba(255,255,255,0.6);
+  --shadow-sm: 0 4px 10px rgba(16,24,40,0.06);
+  --shadow-md: 0 10px 30px rgba(16,24,40,0.12);
+  --radius: 14px;
+  --btn-radius: 10px;
+  --gap: 12px;
+  --transition-fast: 160ms cubic-bezier(.2,.9,.3,1);
+  --transition-slow: 280ms cubic-bezier(.2,.9,.3,1);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Page layout */
+*{box-sizing:border-box}
+html,body,#root{
+  height:100%;
+  margin:0;
+  background: linear-gradient(180deg,var(--bg), #e9eef6 120%);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-wrap{
+  min-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+
+/* Calculator card */
+.calc {
+  width:100%;
+  max-width:420px;
+  background:linear-gradient(180deg,var(--card),#fbfdff 120%);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow-md);
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  transform-origin:center;
+  transition:transform var(--transition-slow);
+}
+
+/* Slight hover lift on pointer devices */
+@media (hover:hover) and (pointer:coarse){
+  .calc:hover{ transform: translateY(-4px); }
+}
+
+/* Screen / display */
+.display {
+  background: linear-gradient(180deg, rgba(14,165,164,0.06), rgba(124,58,237,0.02));
+  border-radius:12px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-height:72px;
+  box-shadow: var(--shadow-sm) inset;
+  overflow:hidden;
+}
+
+/* Secondary expression text (smaller) */
+.display .expr {
+  font-size:14px;
+  color:var(--muted);
+  text-align:right;
+  letter-spacing:0.6px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Main value */
+.display .value {
+  font-size:32px;
+  font-weight:700;
+  text-align:right;
+  color:#0f172a;
+  line-height:1;
+  word-break:break-all;
+}
+
+/* Error state */
+.display.error {
+  background: linear-gradient(180deg, rgba(239,68,68,0.06), rgba(239,68,68,0.02));
+}
+.display.error .value{ color: var(--danger); }
+.display.error .expr{ color: #b91c1c; }
+
+/* Buttons grid */
+.keypad {
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
+}
+
+.keypad-row {
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap:var(--gap);
+}
+
+/* Generic button */
+.btn {
+  appearance:none;
+  border:0;
+  background:var(--glass);
+  color: #071124;
+  padding:14px 12px;
+  border-radius:var(--btn-radius);
+  font-size:18px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  user-select:none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  position:relative;
+  overflow:hidden;
+  width:100%;
+}
+
+/* Subtle glass look */
+.btn::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+  pointer-events:none;
+  transition:opacity var(--transition-fast);
+  opacity:0;
+}
+
+/* Button focus and hover */
+@media (hover:hover){
+  .btn:hover::after{ opacity:1; }
+  .btn:hover{ transform:translateY(-3px); box-shadow: 0 12px 30px rgba(2,6,23,0.08); }
+}
+.btn:active{ transform:translateY(0) scale(0.98); box-shadow: 0 6px 18px rgba(2,6,23,0.06); }
+
+/* Focus ring for keyboard nav */
+.btn:focus-visible{
+  outline: 3px solid rgba(14,165,164,0.16);
+  outline-offset:3px;
+  transform: translateY(-2px);
+}
+
+/* Digit buttons */
+.btn.digit {
+  background: linear-gradient(180deg,#fff,#fbfdff);
+  color: #0f172a;
+}
+
+/* Operator buttons */
+.btn.op {
+  background: linear-gradient(180deg, rgba(124,58,237,0.12), rgba(124,58,237,0.06));
+  color: #fff;
+  font-weight:700;
+  box-shadow: 0 8px 20px rgba(124,58,237,0.12);
+}
+
+/* Clear button */
+.btn.clear {
+  background: linear-gradient(180deg, rgba(239,68,68,0.12), rgba(239,68,68,0.06));
+  color: #7f1d1d;
+  font-weight:700;
+}
+
+/* Equals button spans two columns on larger screens */
+.btn.equals {
+  background: linear-gradient(180deg, var(--primary), var(--primary-600));
+  color: white;
+  font-size:18px;
+  font-weight:800;
+  box-shadow: 0 12px 28px rgba(8,145,145,0.18);
+}
+
+/* Grid placement helpers */
+.keypad .span-2 { grid-column: span 2; }
+.keypad .span-3 { grid-column: span 3; }
+
+/* Small utility for wide zero button */
+.btn.zero { grid-column: span 2; }
+
+/* Disabled state */
+.btn[disabled], .btn:disabled {
+  opacity:0.48;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
+}
+
+/* Smooth center "ripple" simulation - expands from center on active */
+.btn::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:10px;
+  height:10px;
+  background:rgba(255,255,255,0.12);
+  border-radius:50%;
+  transform:translate(-50%,-50%) scale(0);
+  transition: transform 360ms cubic-bezier(.2,.9,.3,1), opacity 360ms;
+  opacity:0;
+  pointer-events:none;
+}
+.btn:active::before{
+  transform:translate(-50%,-50%) scale(10);
+  opacity:1;
+}
+
+/* Responsive & layout tweaks */
+@media (max-width:420px){
+  .calc{ padding:16px; border-radius:12px; max-width:360px; }
+  .display{ padding:12px; min-height:64px; }
+  .display .value{ font-size:28px; }
+  .btn{ padding:12px; font-size:18px; }
+}
+
+/* Very small screens */
+@media (max-width:360px){
+  .calc{ max-width:320px; padding:12px; }
+  .display .value{ font-size:24px; }
+  .btn{ padding:10px; font-size:16px; }
+}
+
+/* Desktop larger */
+@media (min-width:900px){
+  .calc{ max-width:520px; padding:28px; }
+  .display .value{ font-size:40px; }
+  .btn{ padding:16px; font-size:20px; }
+}
+
+/* Accessibility: prefers-reduced-motion */
+@media (prefers-reduced-motion:reduce){
+  :root{ --transition-fast: 1ms; --transition-slow: 1ms; }
+  .btn, .calc{ transition:none; }
+}
+
+/* Helper classes for theme variants and subtle separators */
+.sep {
+  height:1px;
+  background: linear-gradient(90deg, rgba(14,165,164,0.06), rgba(124,58,237,0.04));
+  border-radius:2px;
+  margin:4px 0;
+}
+
+/* Make sure long expressions wrap elegantly */
+.display .expr, .display .value {
+  word-wrap:break-word;
+  hyphens:auto;
+}
+
+/* Small label under app for credit / version */
+.app-meta {
+  margin-top:8px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Utility spacing for embedding pages */
+.container-center {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+/* Example classes that JS may toggle */
+.btn.active {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 34px rgba(2,6,23,0.12);
+}
+
+/* End of styles */
